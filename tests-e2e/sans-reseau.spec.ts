@@ -1,6 +1,6 @@
 import { test, expect, type Page, type BrowserContext } from '@playwright/test';
 import { simulerTuiles, simulerCommunes } from './tuiles-simulees';
-import { ouvrirVolet, ouvrirMenu } from './volets';
+import { ouvrirVolet } from './volets';
 import { ouvrirPlanificateur } from './planificateur';
 
 /* LA PAGE « SANS RÉSEAU » DIT-ELLE VRAI ? (SANS-RESEAU-1, 08/09/2026)
@@ -66,13 +66,7 @@ test('CE QUE LA PAGE PROMET EST VRAI : l’application, les favoris, la mesure, 
   await ouvrirPlanificateur(page);
   await expect(page.locator('.iti-corps')).toBeVisible();
 
-  // « L'OUTIL MESURER »
-  await page.keyboard.press('Escape');
-  await ouvrirMenu(page);
-  const outils = page.locator('details.outils');
-  if ((await outils.getAttribute('open')) === null) await page.locator('details.outils summary').click();
-  await page.locator('.outils-tuile').filter({ hasText: 'Mesurer' }).first().click();
-  await expect(page.locator('.mesure-terminer')).toBeVisible();
+  // « L'OUTIL MESURER » : débranché de la version libre (ALLURE-PRO-2, 28/11/2026), il n'y a plus rien à ouvrir.
 });
 
 test('LA RECHERCHE NOMME LA VRAIE CAUSE, et ne dit plus « réessayez »', async ({ page, context }) => {

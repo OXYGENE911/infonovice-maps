@@ -2,6 +2,30 @@
 
 Format : [semver] — date — résumé. Le détail vit dans les PR.
 
+## [1.151.0] — 2026-11-28 — ALLURE-PRO-2
+
+### La version libre se dit, et mène à Maps Pro
+- **Accord d'Armelin, 28/11/2026, 17 h 15** : « sans outils ni fonction avancée [...] afficher seulement le même contenu
+  déjà présent de maps libre [...] Mais afficher des liens pour découvrir maps pro [...] un bandeau pour indiquer qu'il
+  s'agit d'une version light et de démo [...] Il faut que les gens comprennent de suite que maps libre n'est pas maps
+  pro. »
+- **Un bandeau en tête de l'en-tête** : « **Version libre et allégée** : une démonstration de Maps Pro, sans ses outils
+  · Découvrir Maps Pro ». Sur téléphone, la phrase du milieu se retire : « Version libre et allégée · Découvrir Maps
+  Pro » tient sur deux lignes à 360 px. Il est lu le premier (`role="note"`, premier enfant de l'en-tête).
+- **Le menu Outils est débranché** (mesure, météo de la ville, signal, partage, pages d'outil). À sa place, une carte
+  « Découvrir Maps Pro — La version complète d'Infonovice Maps ». Les deux liens mènent à
+  `https://maps-pro.infonovice.fr/?depuis=maps-libre`. Les modules restent dans le dépôt, sans être appelés ; leurs
+  parcours (`outils`, `mesure`, `meteo-ville`, A11Y-MODALE-1) sont mis de côté avec la raison écrite. La recherche
+  d'adresse, les lieux, leur dessin, l'itinéraire et les favoris ne changent pas.
+- **Le bandeau ne pèse pas dans la largeur de l'en-tête** (`contain: inline-size`). Sans cela, sa base de 100 %
+  étirait l'en-tête sur tout l'écran d'un ordinateur, et il recouvrait le Menu, en haut à droite. Mesuré : à 1 440 px,
+  l'en-tête finit à 877 px, le Menu commence à 1 327 px ; à 360 px, 240 et 256 px.
+- **Le parcours `tests-e2e/version-libre.spec.ts`** mesure le bandeau, ses liens et celui du menu vers Maps Pro, l'absence
+  d'outils et, à 360 px, le lien dans l'écran, l'en-tête à l'écart du Menu, « Itinéraire » sous l'en-tête.
+  `allure-pro.spec.ts` mesure désormais la rangée de la marque et de la recherche, plus toute la hauteur de l'en-tête,
+  qui compte deux rangées. Contre-épreuve : le bandeau qui pèse de nouveau dans la largeur, le bandeau caché, ou le lien
+  du menu détourné rougissent les parcours ; le témoin verdit.
+
 ## [1.150.0] — 2026-11-28 — ALLURE-PRO-1
 
 ### Le site gratuit prend l'allure de Maps Pro, sans aucune de ses fonctions

@@ -2,6 +2,9 @@ import { test, expect, type Page } from '@playwright/test';
 import { simulerTuiles, simulerCommunes } from './tuiles-simulees';
 import { ouvrirMenu } from './volets';
 
+/* ALLURE-PRO-2 (28/11/2026) : le volet Outils est débranché de la version libre, décision d'Armelin (« sans outils ni fonction avancée »). Ses modules restent dans le dépôt ; ces parcours reprennent si l'outil revient. */
+test.skip(true, 'Volet Outils débranché de la version libre (ALLURE-PRO-2, 28/11/2026)');
+
 /* LE VOLET « OUTILS » REDESSINÉ (OUTILS-2, 06/09/2026).
  *
  * Armelin : « une clé à molette comme icône ; cliquer sur Outils et afficher

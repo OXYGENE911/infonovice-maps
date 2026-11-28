@@ -96,3 +96,30 @@
   .entete-logo { width: 24px; height: 24px; }
   .entete .recherche input, .recherche-attente input { padding-left: 10px; background-image: none; }
 }
+
+/* LA VERSION LIBRE SE DIT D'EMBLÉE (ALLURE-PRO-2, 28/11/2026). Armelin : « il faut que les gens comprennent de suite
+   que Maps libre n'est pas Maps Pro ». Une rangée pleine largeur en tête de la carte de l'en-tête, lue la première :
+   la hauteur de l'en-tête est mesurée (main.ts), les contrôles se rangent dessous sans réglage. Sur téléphone, la
+   phrase longue s'efface ; « Version libre et allégée » et le lien vers Maps Pro restent. */
+/* `contain: inline-size` : le bandeau ne pèse pas dans la largeur de l'en-tête. Sans lui, sa base de 100 % étirait la
+   carte à toute la largeur de l'écran, et elle recouvrait le Menu, en haut à droite (parcours version-libre). */
+.entete-libre {
+  flex: 1 0 100%; contain: inline-size; margin: 0 0 2px; padding: 6px 10px; border-radius: 10px;
+  background: var(--allure-bleu-clair); color: var(--allure-bleu-texte); font: 500 12.5px/1.35 var(--police);
+}
+.entete-libre strong { font-weight: 700; }
+.entete-libre a { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.entete-libre a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+/* Dans le menu, à la place des outils : la porte vers Maps Pro. */
+.menu-pro {
+  display: grid; gap: 2px; padding: 12px 14px; border-radius: 14px; text-decoration: none;
+  background: var(--allure-bleu-clair); border: 1.5px solid var(--allure-bleu-bord); color: var(--texte-1);
+}
+.menu-pro strong { color: var(--allure-bleu-texte); font: 700 15px/1.3 var(--police); }
+.menu-pro span { font-size: 13px; color: var(--texte-2); }
+.menu-pro:hover { border-color: var(--accent); }
+@media (max-width: 640px) {
+  .entete { flex-wrap: wrap; }
+  .entete-libre { font-size: 12px; padding: 5px 9px; }
+  .entete-libre-long { display: none; }
+}

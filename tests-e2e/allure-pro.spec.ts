@@ -1,7 +1,10 @@
 /* L'ALLURE DE MAPS PRO (ALLURE-PRO-1, 28/11/2026) : l'apparence seule, src/styles/allure.css.
    Ce que le parcours MESURE : Bélia est dans la marque ; « Itinéraire » est le bouton bleu plein ; sur le plus étroit
-   des téléphones visés (360 px), l'en-tête tient sur une rangée sans recouvrir le Menu, et le champ de recherche
-   garde une largeur utile. Contre-épreuve : retirer l'import d'allure.css de main.ts rougit les deux parcours. */
+   des téléphones visés (360 px), la marque et la recherche tiennent sur une rangée sans recouvrir le Menu, et le champ
+   de recherche garde une largeur utile. Contre-épreuve : retirer l'import d'allure.css de main.ts rougit les deux
+   parcours.
+   ALLURE-PRO-2 (28/11/2026) : le bandeau « Version libre et allégée » coiffe désormais l'en-tête, qui compte donc deux
+   rangées. La mesure porte sur la rangée de la marque et de la recherche, plus sur toute la hauteur de l'en-tête. */
 import { test, expect } from '@playwright/test';
 import { simulerTuiles, simulerCommunes } from './tuiles-simulees';
 
@@ -23,7 +26,7 @@ test('LA MARQUE PORTE BÉLIA, ET « ITINÉRAIRE » EST LE BOUTON BLEU PLEIN', as
   expect(style.rayon).toBeGreaterThanOrEqual(20);
 });
 
-test('À 360 PX, L’EN-TÊTE TIENT SUR UNE RANGÉE SANS RECOUVRIR LE MENU', async ({ browser }) => {
+test('À 360 PX, LA MARQUE ET LA RECHERCHE TIENNENT SUR UNE RANGÉE SANS RECOUVRIR LE MENU', async ({ browser }) => {
   const contexte = await browser.newContext({ viewport: { width: 360, height: 780 }, isMobile: true, hasTouch: true });
   const page = await contexte.newPage();
   await simulerTuiles(page);
@@ -33,11 +36,14 @@ test('À 360 PX, L’EN-TÊTE TIENT SUR UNE RANGÉE SANS RECOUVRIR LE MENU', asy
   const boite = async (s: string) => (await page.locator(s).first().boundingBox())!;
   const entete = await boite('.entete');
   const champ = await boite('.entete input');
-  const menu = await boite('.reglages summary');
+  const marque = await boite('.entete-marque');
+  const menu = await boite('details.reglages > summary');
   // 4 px d'écart au moins : la largeur du Menu varie de quelques pixels selon la police du système (CI sous Linux).
   expect(entete.x + entete.width).toBeLessThanOrEqual(menu.x - 4);
   expect(champ.x + champ.width).toBeLessThanOrEqual(entete.x + entete.width);
   expect(champ.width).toBeGreaterThanOrEqual(80);
-  expect(entete.height).toBeLessThanOrEqual(56);
+  // Une seule rangée pour la marque et le champ : leurs milieux à moins de 8 px, et 56 px de haut au plus à eux deux.
+  expect(Math.abs((marque.y + marque.height / 2) - (champ.y + champ.height / 2))).toBeLessThanOrEqual(8);
+  expect(Math.max(marque.y + marque.height, champ.y + champ.height) - Math.min(marque.y, champ.y)).toBeLessThanOrEqual(56);
   await contexte.close();
 });

@@ -44,12 +44,6 @@ import { MesPoi } from './mes-poi';
 import { PanneauFavoris } from './panneau-favoris';
 import { PanneauTrafic } from './panneau-trafic';
 import { PanneauMeteo } from './panneau-meteo';
-import { OutilMesure } from './outil-mesure';
-import { OutilMeteo } from './outil-meteo';
-import { OutilsMenu } from './outils-menu';
-import { PageOutil } from './page-outil';
-import { OutilSignal } from './outil-signal';
-import { OutilPartage } from './outil-partage';
 import { PanneauVehicule } from './panneau-vehicule';
 import { MenuReglages } from './menu-reglages';
 // Le type seul : <etat-connexion> est posé dans l'en-tête par main.ts, la
@@ -85,6 +79,9 @@ const CENTRE_FRANCE: [number, number] = [2.4, 46.6];
 /** L'origine du service Maps Pro. Absente de `connect-src` a dessein : ce
  *  client ne l'appelle jamais, il n'y NAVIGUE que. C'est la frontiere AGPL. */
 const COMPTE_PRO = 'https://maps-pro.infonovice.fr/compte';
+/** La découverte de Maps Pro depuis la version libre (ALLURE-PRO-2) : `?depuis=` dit au compteur de Maps Pro d'où l'on
+    vient ; rien ne part d'ici, c'est un lien. */
+export const DECOUVRIR_PRO = 'https://maps-pro.infonovice.fr/?depuis=maps-libre';
 
 export interface OptionsCarte {
   pro?: boolean;
@@ -605,30 +602,19 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte = {}): 
      […] cliquer sur une icône lance la page en entier ». La page vit sur le
      body (contexte d'empilement de #carte, leçon BLANC-1) ; chaque outil lui
      confie son contenu. Mesurer reste sur la carte : la carte EST l'outil. */
-  const outils = new OutilsMenu();
-  menu.ajouter('', outils);
-  const pageOutil = new PageOutil();
-  document.body.appendChild(pageOutil);
-  const mesure = new OutilMesure();
-  mesure.carte = carte;
-  document.body.appendChild(mesure);
-  const meteoVille = new OutilMeteo();
-  const signal = new OutilSignal();
-  const partage = new OutilPartage();
-  outils.ajouter({ cle: 'mesure', libelle: 'Mesurer', picto: 'mesure', action: () => { mesure.demarrer(); } });
-  outils.ajouter({ cle: 'meteo', libelle: 'Météo', picto: 'meteo', action: () => {
-    pageOutil.ouvrir('Météo d’une ville', meteoVille);
-    meteoVille.preparer();
-  } });
-  outils.ajouter({ cle: 'signal', libelle: 'Signal GPS', picto: 'satellite', action: () => {
-    pageOutil.ouvrir('Signal GPS', signal);
-    signal.demarrer();
-  } });
-  outils.ajouter({ cle: 'partage', libelle: 'Ma position', picto: 'partage-position', action: () => {
-    pageOutil.ouvrir('Partager ma position', partage);
-  } });
-  /* Le relevé GPS s'arrête avec la page : rien ne tourne dans le dos. */
-  pageOutil.addEventListener('page-fermee', () => { signal.arreter(); });
+  /* LA VERSION LIBRE N'A PAS D'OUTILS (ALLURE-PRO-2, 28/11/2026). Armelin : « sans outils ni fonction avancée [...]
+     mais afficher des liens pour découvrir Maps Pro ». Le volet Outils d'OUTILS-2 (mesurer, météo, signal GPS,
+     partager sa position) est débranché : ses modules restent dans le dépôt sans être chargés, et ce bloc les
+     rebrancherait (historique, OUTILS-2). À sa place, le menu mène à Maps Pro. */
+  const versPro = document.createElement('a');
+  versPro.className = 'menu-pro';
+  versPro.href = DECOUVRIR_PRO;
+  const versProTitre = document.createElement('strong');
+  versProTitre.textContent = 'Découvrir Maps Pro';
+  const versProMot = document.createElement('span');
+  versProMot.textContent = 'La version complète d’Infonovice Maps';
+  versPro.append(versProTitre, versProMot);
+  menu.ajouter('', versPro);
 
   /* LE FILTRE DES LIEUX, À MÊME LA CARTE (POI-2, 30/08). Armelin : « ce
      serait bien d'afficher quelque part sur la carte une icône pour afficher

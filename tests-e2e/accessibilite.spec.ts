@@ -92,7 +92,8 @@ test('AUCUN LIBELLÉ ANGLAIS NE TRAÎNE dans une carte française (LOCALE-FR-2)'
   expect(anglais, 'libellés MapLibre restés en anglais').toEqual([]);
 });
 
-test('UNE PAGE PLEIN ÉCRAN GARDE LE FOCUS, ET LE REND EN PARTANT (A11Y-MODALE-1)', async ({ page }) => {
+/* ALLURE-PRO-2 (28/11/2026) : le volet Outils est débranché de la version libre, décision d'Armelin (« sans outils ni fonction avancée »). Ses modules restent dans le dépôt ; ces parcours reprennent si l'outil revient. La page plein écran n'avait que les outils pour s'ouvrir. */
+test.skip('UNE PAGE PLEIN ÉCRAN GARDE LE FOCUS, ET LE REND EN PARTANT (A11Y-MODALE-1)', async ({ page }) => {
   /* MESURÉ EN TABULANT, le 08/09. La page des outils se déclare
      `role="dialog" aria-modal="true"` — elle promet donc au lecteur d'écran
      que le reste de la page n'existe plus — et la touche Tab en sortait
