@@ -20,6 +20,9 @@ Format : [semver] — date — résumé. Le détail vit dans les PR.
   sans chevauchement (12 px d'écart). À 412 px : le champ fait 127 px.
 - **Aucune fonction ne change** : le menu Outils et les autres volets restent tels quels. Leur retrait éventuel
   (« sans aucun outil ») attend la décision d'Armelin.
+- **Le parcours `tests-e2e/allure-pro.spec.ts`** mesure Bélia dans la marque, le bleu plein d'« Itinéraire » et, à
+  360 px, l'en-tête sur une rangée sans recouvrir le Menu, avec un champ d'au moins 80 px. Contre-épreuve : sans l'import
+  d'`allure.css`, les deux parcours rougissent.
 
 ## [1.149.0] — 2026-09-13 — SONDE-VRAIE-1
 
