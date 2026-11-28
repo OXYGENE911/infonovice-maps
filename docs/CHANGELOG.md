@@ -2,6 +2,25 @@
 
 Format : [semver] — date — résumé. Le détail vit dans les PR.
 
+## [1.150.0] — 2026-11-28 — ALLURE-PRO-1
+
+### Le site gratuit prend l'allure de Maps Pro, sans aucune de ses fonctions
+- **Demande d'Armelin, 28/11/2026** : « faire évoluer l'interface graphique de maps.infonovice.fr afin de la rendre
+  aussi jolie que Maps Pro, mais en enlevant toutes les fonctionnalités premiums ». Le gel du 22/09 est levé pour
+  l'interface seulement. Rien du code de Maps Pro n'entre dans ce dépôt : seules les valeurs visuelles de sa carte en
+  ligne sont reprises (ombre, rayons, pilules, bleu, polices du système).
+- **Une feuille à part, `src/styles/allure.css`**, lue après `carte.css` et importée par `main.ts`. Elle ne porte que
+  l'apparence ; retirer son import rend l'ancien visage. Les couleurs passent par les jetons : le thème sombre suit.
+- **L'en-tête** devient une carte blanche pleine, à ombre portée, avec Bélia au compas devant « Infonovice Maps »
+  (`public/marque/belia-compas-34.png` et `-68.png`, tirés de `brand/mascotte-compas-1024.png`). Les visuels de
+  Bélia appartiennent à Armelin Asimane et ne relèvent pas de l'AGPL : usage réservé aux produits Infonovice.
+- **La recherche** devient une pilule grise avec sa loupe ; **« Itinéraire »** devient le bouton bleu plein ; le
+  **Menu**, une pilule au texte bleu ; le **filtre**, **Me localiser** et la **boussole**, des disques blancs.
+- **Sur téléphone**, l'en-tête garde sa rangée unique. Mesuré à 360 px : marque 122 px, champ 92 px, Menu 92 px,
+  sans chevauchement (12 px d'écart). À 412 px : le champ fait 127 px.
+- **Aucune fonction ne change** : le menu Outils et les autres volets restent tels quels. Leur retrait éventuel
+  (« sans aucun outil ») attend la décision d'Armelin.
+
 ## [1.149.0] — 2026-09-13 — SONDE-VRAIE-1
 
 ### La sonde ne mesurait pas ce qu'elle annonçait — et une assertion affaiblie est restaurée
