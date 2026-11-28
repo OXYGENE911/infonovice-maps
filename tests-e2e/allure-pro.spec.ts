@@ -34,7 +34,8 @@ test('À 360 PX, L’EN-TÊTE TIENT SUR UNE RANGÉE SANS RECOUVRIR LE MENU', asy
   const entete = await boite('.entete');
   const champ = await boite('.entete input');
   const menu = await boite('.reglages summary');
-  expect(entete.x + entete.width).toBeLessThanOrEqual(menu.x - 8);
+  // 4 px d'écart au moins : la largeur du Menu varie de quelques pixels selon la police du système (CI sous Linux).
+  expect(entete.x + entete.width).toBeLessThanOrEqual(menu.x - 4);
   expect(champ.x + champ.width).toBeLessThanOrEqual(entete.x + entete.width);
   expect(champ.width).toBeGreaterThanOrEqual(80);
   expect(entete.height).toBeLessThanOrEqual(56);

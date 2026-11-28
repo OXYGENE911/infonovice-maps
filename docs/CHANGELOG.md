@@ -16,8 +16,8 @@ Format : [semver] — date — résumé. Le détail vit dans les PR.
   Bélia appartiennent à Armelin Asimane et ne relèvent pas de l'AGPL : usage réservé aux produits Infonovice.
 - **La recherche** devient une pilule grise avec sa loupe ; **« Itinéraire »** devient le bouton bleu plein ; le
   **Menu**, une pilule au texte bleu ; le **filtre**, **Me localiser** et la **boussole**, des disques blancs.
-- **Sur téléphone**, l'en-tête garde sa rangée unique. Mesuré à 360 px : marque 122 px, champ 92 px, Menu 92 px,
-  sans chevauchement (12 px d'écart). À 412 px : le champ fait 127 px.
+- **Sur téléphone**, l'en-tête garde sa rangée unique : il réserve 120 px au Menu, dont la largeur varie de quelques
+  pixels selon la police du système. Mesuré à 360 px : champ de 88 px, au moins 4 px d'écart avec le Menu.
 - **Aucune fonction ne change** : le menu Outils et les autres volets restent tels quels. Leur retrait éventuel
   (« sans aucun outil ») attend la décision d'Armelin.
 - **Le parcours `tests-e2e/allure-pro.spec.ts`** mesure Bélia dans la marque, le bleu plein d'« Itinéraire » et, à

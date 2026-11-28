@@ -80,9 +80,9 @@
 
 /* SUR TÉLÉPHONE, L'EN-TÊTE GARDE SA RANGÉE UNIQUE (carte.css, palier 640 px) : la marque se fait petite, Bélia compris,
    et le champ garde sa largeur d'avant. Bélia y gagne 24 à 26 px ; la loupe s'efface sous 400 px pour les rendre au
-   champ. Le Menu en pilule mesure 92 px (mesuré à 360 et 412 px) : l'en-tête lui réserve 116 px, marge comprise. */
+   champ. Le Menu en pilule mesure 92 à 97 px selon la police du système (Windows, Linux) : l'en-tête lui réserve 120 px, marge comprise. */
 @media (max-width: 640px) {
-  .entete { right: 116px; padding: 6px 8px; gap: 8px; border-radius: 16px; }
+  .entete { right: 120px; padding: 6px 8px; gap: 8px; border-radius: 16px; }
   .entete-marque { font-size: 13.5px; gap: 6px; padding: 0; }
   .entete-logo { width: 26px; height: 26px; }
   .entete .recherche input, .recherche-attente input {
