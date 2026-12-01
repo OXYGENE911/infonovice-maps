@@ -25,6 +25,10 @@ Format : [semver] — date — résumé. Le détail vit dans les PR.
   `allure-pro.spec.ts` mesure désormais la rangée de la marque et de la recherche, plus toute la hauteur de l'en-tête,
   qui compte deux rangées. Contre-épreuve : le bandeau qui pèse de nouveau dans la largeur, le bandeau caché, ou le lien
   du menu détourné rougissent les parcours ; le témoin verdit.
+- **À 400 px et moins, la recherche passe avant le nom** (01/12/2026). Sur la CI de GitHub, la police de Linux ne
+  laissait que 75 px au champ de recherche à 360 px, à côté de « Infonovice Maps » : on n'y lisait plus ce qu'on tape.
+  Le logo de Bélia reste à l'écran, le nom reste celui du lien pour les lecteurs d'écran, et le bandeau dit juste
+  au-dessus ce qu'est cette carte ; le champ dispose désormais de plus de 140 px, ce que mesure `allure-pro.spec.ts`.
 
 ## [1.150.0] — 2026-11-28 — ALLURE-PRO-1
 

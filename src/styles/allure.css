@@ -95,6 +95,13 @@
   .entete-marque { font-size: 11.5px; letter-spacing: 0; gap: 5px; }
   .entete-logo { width: 24px; height: 24px; }
   .entete .recherche input, .recherche-attente input { padding-left: 10px; background-image: none; }
+  /* À 400 px et moins, la RECHERCHE passe avant le nom (01/12/2026). Sous la police de Linux, le nom laissait 75 px au
+     champ (CI du 28/11) : on n'y lit plus ce qu'on tape. Le logo de Bélia reste à l'écran ; le nom « Infonovice Maps »
+     reste le nom du lien pour les lecteurs d'écran, et le bandeau dit juste au-dessus ce qu'est cette carte. */
+  .entete-marque span {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; white-space: nowrap;
+    clip: rect(0 0 0 0); clip-path: inset(50%);
+  }
 }
 
 /* LA VERSION LIBRE SE DIT D'EMBLÉE (ALLURE-PRO-2, 28/11/2026). Armelin : « il faut que les gens comprennent de suite

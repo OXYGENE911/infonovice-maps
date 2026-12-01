@@ -41,7 +41,10 @@ test('À 360 PX, LA MARQUE ET LA RECHERCHE TIENNENT SUR UNE RANGÉE SANS RECOUVR
   // 4 px d'écart au moins : la largeur du Menu varie de quelques pixels selon la police du système (CI sous Linux).
   expect(entete.x + entete.width).toBeLessThanOrEqual(menu.x - 4);
   expect(champ.x + champ.width).toBeLessThanOrEqual(entete.x + entete.width);
-  expect(champ.width).toBeGreaterThanOrEqual(80);
+  // Le champ garde de quoi lire ce qu'on tape, quelle que soit la police (75 px sous Linux le 28/11, quand le nom
+  // s'affichait encore à côté) ; le nom reste celui du lien, pour les lecteurs d'écran.
+  expect(champ.width).toBeGreaterThanOrEqual(140);
+  await expect(page.getByRole('link', { name: 'Infonovice Maps' })).toBeVisible();
   // Une seule rangée pour la marque et le champ : leurs milieux à moins de 8 px, et 56 px de haut au plus à eux deux.
   expect(Math.abs((marque.y + marque.height / 2) - (champ.y + champ.height / 2))).toBeLessThanOrEqual(8);
   expect(Math.max(marque.y + marque.height, champ.y + champ.height) - Math.min(marque.y, champ.y)).toBeLessThanOrEqual(56);
