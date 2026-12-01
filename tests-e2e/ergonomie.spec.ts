@@ -357,8 +357,13 @@ test('à 320 px, le Menu est ENTIER, l’en-tête est bas, rien ne déborde', as
   expect(entete.x + entete.width, 'l’en-tête recouvre le Menu')
     .toBeLessThanOrEqual(boiteMenu.x + 1);
 
-  // L'en-tête tient sur UNE rangée : moins de soixante pixels de haut.
-  expect(entete.height, 'l’en-tête reprend deux rangées').toBeLessThan(60);
+  // La marque et la recherche tiennent sur UNE rangée, sous le bandeau de la version libre (ALLURE-PRO-2, demandé
+  // par Armelin le 28/11/2026 : « il faut que les gens comprennent de suite que Maps libre n'est pas Maps Pro »).
+  // Deux rangées en tout, voulues : le bandeau, puis la marque et le champ. Pas une de plus.
+  const bandeau = (await page.locator('.entete-libre').boundingBox())!;
+  const champ = (await page.locator('.entete input').first().boundingBox())!;
+  expect(bandeau.y + bandeau.height, 'le bandeau n’est pas au-dessus de la recherche').toBeLessThanOrEqual(champ.y + 1);
+  expect(entete.height, 'l’en-tête prend une troisième rangée').toBeLessThan(112);
 
   // Aucun défilement horizontal : la page EST la carte.
   const debord = await page.evaluate(() =>

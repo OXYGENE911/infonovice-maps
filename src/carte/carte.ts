@@ -981,6 +981,23 @@ export function creerCarte(conteneur: HTMLElement, options: OptionsCarte = {}): 
     /* LA CROIX RESTE UN GESTE VALABLE : la fiche fermée à la main sort du
        registre, sinon on garderait des fantômes à « fermer » plus tard. */
     p.on('close', () => { fiches.delete(p); });
+    degagerDeLEntete(p);
+  }
+
+  /* UNE FICHE NE PASSE JAMAIS SOUS L'EN-TÊTE (ALLURE-PRO-2, 01/12/2026). MapLibre
+     place une fiche dans le cadre de la carte, qui va jusqu'en haut de l'écran ;
+     l'en-tête flotte par-dessus. Plus haut d'une rangée (le bandeau de la version
+     libre), il recouvrait le haut d'une fiche ouverte près du bord : « Ajouter aux
+     favoris » ne se pressait plus (choix-liste-favoris). La carte glisse alors
+     d'autant, sans animation : la fiche entière se lit sous l'en-tête. */
+  function degagerDeLEntete(p: Popup): void {
+    requestAnimationFrame(() => {
+      const fiche = p.getElement();
+      const entete = document.querySelector('.entete');
+      if (!fiche?.isConnected || !entete) return;
+      const ecart = entete.getBoundingClientRect().bottom + 8 - fiche.getBoundingClientRect().top;
+      if (ecart > 0) carte.panBy([0, -Math.ceil(ecart)], { duration: 0 });
+    });
   }
   document.addEventListener('itineraire-lance', () => {
     for (const p of fiches) p.remove();

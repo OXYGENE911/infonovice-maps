@@ -29,6 +29,12 @@ Format : [semver] — date — résumé. Le détail vit dans les PR.
   laissait que 75 px au champ de recherche à 360 px, à côté de « Infonovice Maps » : on n'y lisait plus ce qu'on tape.
   Le logo de Bélia reste à l'écran, le nom reste celui du lien pour les lecteurs d'écran, et le bandeau dit juste
   au-dessus ce qu'est cette carte ; le champ dispose désormais de plus de 140 px, ce que mesure `allure-pro.spec.ts`.
+- **Un en-tête de deux rangées ne recouvre plus rien** (01/12/2026, CI de la PR #330). Plus haut d'une rangée, il
+  recouvrait le haut d'une fiche ouverte près du bord (« Ajouter aux favoris » ne se pressait plus) et poussait
+  l'entonnoir des filtres sous le cartouche d'une borne. Une fiche qui passerait sous l'en-tête fait désormais glisser la
+  carte d'autant ; le cartouche ne monte plus au-delà de la colonne des contrôles du haut (l'en-tête est mesuré). À
+  320 px, le parcours d'ergonomie admet les deux rangées voulues — le bandeau, puis la marque et la recherche — et
+  aucune de plus.
 
 ## [1.150.0] — 2026-11-28 — ALLURE-PRO-1
 
