@@ -1800,8 +1800,13 @@ fiche-lieu {
   left: 12px; bottom: calc(var(--attribution-sommet, 26px) + 12px);
   width: min(360px, calc(100vw - 24px));
   /* La hauteur cède devant la carte : mieux vaut un cartouche qui défile
-     qu'un cartouche qui la recouvre entièrement. */
-  max-height: min(70vh, 620px);
+     qu'un cartouche qui la recouvre entièrement. Et devant la colonne des
+     contrôles du haut (ALLURE-PRO-2, 01/12/2026) : l'en-tête MESURÉ peut
+     compter deux rangées (le bandeau de la version libre) ; le cartouche,
+     ancré en bas, montait alors sur l'entonnoir des filtres, qui ne se
+     pressait plus (index-bornes, « une surface à la fois »). Les 130 px
+     sont ceux d'« Itinéraire » et de l'entonnoir, avec leurs marges. */
+  max-height: min(70vh, 620px, calc(100dvh - var(--hauteur-entete, 45px) - var(--attribution-sommet, 26px) - 130px));
   display: block;
 }
 fiche-borne[hidden], fiche-lieu[hidden] { display: none; }

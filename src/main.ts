@@ -6,6 +6,8 @@ import './styles/tokens.css';
 import './styles/carte.css';
 // Le pied de page de la carte partage la feuille des pages de texte.
 import './styles/pages.css';
+// L'allure de Maps Pro (28/11/2026) : l'apparence seule, lue après les autres feuilles (styles/allure.css).
+import './styles/allure.css';
 import { registerSW } from 'virtual:pwa-register';
 import { preparerMaj } from './lib/maj-secours';
 import { creerCarte } from './carte/carte';

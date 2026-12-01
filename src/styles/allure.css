@@ -1,0 +1,132 @@
+/* L'ALLURE DE MAPS PRO (28/11/2026).
+   Armelin : « faire évoluer l'interface graphique de maps.infonovice.fr afin de la rendre aussi jolie que Maps Pro,
+   mais en enlevant toutes les fonctionnalités premiums ». Cette feuille ne porte que l'APPARENCE, relevée sur la carte
+   en ligne de Maps Pro : une carte blanche à ombre portée pour l'en-tête et les volets, des pilules pour les boutons
+   et la recherche, le bleu plein pour l'itinéraire, Bélia au compas dans la marque. Aucune fonction n'y vit et aucune
+   n'en dépend : retirer son import (main.ts) rend l'ancien visage. Elle se lit après carte.css et l'emporte par l'ordre ;
+   les seuls !important sont ceux qu'elle contre (contrôles de MapLibre). Les couleurs passent par les jetons : le thème
+   sombre suit. */
+:root {
+  --police: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, 'Noto Sans', 'Liberation Sans', Arial, sans-serif;
+  --allure-ombre: 0 1px 3px rgba(14, 16, 20, .10), 0 8px 24px rgba(14, 16, 20, .16);
+  --allure-rayon: 18px;
+  --allure-champ: #F1F3F6;
+  --allure-bleu-clair: #E8F1FB;
+  --allure-bleu-bord: #B9CFE6;
+  --allure-bleu-texte: var(--bleu-700);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="clair"]) {
+    --allure-ombre: 0 1px 3px rgba(0, 0, 0, .45), 0 8px 24px rgba(0, 0, 0, .55);
+    --allure-champ: #1A1E25; --allure-bleu-clair: #14243A; --allure-bleu-bord: #2E4A6B; --allure-bleu-texte: #9CC3EE;
+  }
+}
+:root[data-theme="sombre"] {
+  --allure-ombre: 0 1px 3px rgba(0, 0, 0, .45), 0 8px 24px rgba(0, 0, 0, .55);
+  --allure-champ: #1A1E25; --allure-bleu-clair: #14243A; --allure-bleu-bord: #2E4A6B; --allure-bleu-texte: #9CC3EE;
+}
+
+/* L'en-tête : la carte blanche de Maps Pro, pleine (plus de verre dépoli), Bélia et le nom en gras. */
+.entete {
+  align-items: center; gap: 8px 12px; padding: 10px 12px;
+  background: var(--fond); -webkit-backdrop-filter: none; backdrop-filter: none;
+  border: 0; border-radius: var(--allure-rayon); box-shadow: var(--allure-ombre);
+}
+.entete-marque {
+  display: inline-flex; align-items: center; gap: 9px; padding: 2px 6px 2px 2px; border-radius: 12px;
+  font: 750 17px/1.2 var(--police); letter-spacing: -.01em;
+}
+.entete-marque:hover strong, .entete-marque:focus-visible strong { text-decoration: none; color: var(--allure-bleu-texte); }
+.entete-logo { width: 34px; height: 34px; flex: none; }
+.entete-note { font-size: 12px; color: var(--texte-2); }
+
+/* La recherche de l'en-tête : une pilule grise, la loupe devant (la `.recherche` de Maps Pro). Les champs du
+   planificateur gardent leur forme : leurs notes d'état et leurs listes sont calées sur elle (parcours
+   pages-planificateur, 28/11). */
+.entete .recherche input, .recherche-attente input {
+  min-height: 44px; padding: 10px 16px 10px 42px; border-radius: 999px;
+  border: 1.5px solid transparent;
+  background: var(--allure-champ) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B7079' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.6-3.6'/%3E%3C/svg%3E") no-repeat 15px 50% / 18px 18px;
+  font: 400 15.5px var(--police);
+}
+.entete .recherche input:focus-visible { border-color: var(--accent); box-shadow: none; background-color: var(--fond); }
+.entete .recherche ul { border: 0; border-radius: var(--allure-rayon); box-shadow: var(--allure-ombre); }
+
+/* L'itinéraire : le bouton principal, bleu plein, comme « Itinéraire » chez Maps Pro. */
+.iti summary {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 18px;
+  border: 0; border-radius: 999px; background: var(--accent); color: #fff;
+  box-shadow: var(--allure-ombre); font: 650 15px/1.2 var(--police);
+}
+.iti summary .picto-menu { color: #fff; }
+.iti summary:hover { background: var(--bleu-600); }
+.iti summary:focus-visible { box-shadow: var(--allure-ombre), 0 0 0 3px var(--fond), 0 0 0 5px var(--accent); }
+.iti-corps { border: 0; border-radius: var(--allure-rayon); box-shadow: var(--allure-ombre); }
+
+/* Le menu : une pilule blanche au texte bleu, comme « Menu » chez Maps Pro. */
+.reglages summary {
+  min-height: 44px; padding: 10px 16px; border-radius: 999px;
+  background: var(--fond); border: 1.5px solid var(--allure-bleu-bord); box-shadow: var(--allure-ombre);
+  color: var(--allure-bleu-texte); font: 650 15px/1.2 var(--police);
+}
+.reglages summary:hover { background: var(--allure-bleu-clair); border-color: var(--accent); }
+
+/* Les boutons ronds sur la carte (filtre, position, boussole) : des disques blancs à ombre portée. */
+.poi-bulle { width: 48px; height: 48px; border: 0; border-radius: 50%; box-shadow: var(--allure-ombre); }
+.poi-bulle:hover { background: var(--allure-bleu-clair); }
+.poi-bulle[aria-expanded="true"] { box-shadow: var(--allure-ombre), inset 0 0 0 2px var(--accent); }
+.maplibregl-ctrl-group { border-radius: 24px !important; box-shadow: var(--allure-ombre) !important; }
+.maplibregl-ctrl-group button { width: 48px !important; height: 48px !important; }
+
+/* SUR TÉLÉPHONE, L'EN-TÊTE GARDE SA RANGÉE UNIQUE (carte.css, palier 640 px) : la marque se fait petite, Bélia compris,
+   et le champ garde sa largeur d'avant. Bélia y gagne 24 à 26 px ; la loupe s'efface sous 400 px pour les rendre au
+   champ. Le Menu en pilule mesure 92 à 97 px selon la police du système (Windows, Linux) : l'en-tête lui réserve 120 px, marge comprise. */
+@media (max-width: 640px) {
+  .entete { right: 120px; padding: 6px 8px; gap: 8px; border-radius: 16px; }
+  .entete-marque { font-size: 13.5px; gap: 6px; padding: 0; }
+  .entete-logo { width: 26px; height: 26px; }
+  .entete .recherche input, .recherche-attente input {
+    min-height: 40px; padding: 8px 10px 8px 32px; background-position: 11px 50%; background-size: 15px 15px; font-size: 14px;
+  }
+  .reglages summary { min-height: 40px; padding: 8px 13px; font-size: 14px; }
+  .iti summary { min-height: 40px; padding: 8px 16px; font-size: 14px; }
+}
+@media (max-width: 400px) {
+  .entete-marque { font-size: 11.5px; letter-spacing: 0; gap: 5px; }
+  .entete-logo { width: 24px; height: 24px; }
+  .entete .recherche input, .recherche-attente input { padding-left: 10px; background-image: none; }
+  /* À 400 px et moins, la RECHERCHE passe avant le nom (01/12/2026). Sous la police de Linux, le nom laissait 75 px au
+     champ (CI du 28/11) : on n'y lit plus ce qu'on tape. Le logo de Bélia reste à l'écran ; le nom « Infonovice Maps »
+     reste le nom du lien pour les lecteurs d'écran, et le bandeau dit juste au-dessus ce qu'est cette carte. */
+  .entete-marque span {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; white-space: nowrap;
+    clip: rect(0 0 0 0); clip-path: inset(50%);
+  }
+}
+
+/* LA VERSION LIBRE SE DIT D'EMBLÉE (ALLURE-PRO-2, 28/11/2026). Armelin : « il faut que les gens comprennent de suite
+   que Maps libre n'est pas Maps Pro ». Une rangée pleine largeur en tête de la carte de l'en-tête, lue la première :
+   la hauteur de l'en-tête est mesurée (main.ts), les contrôles se rangent dessous sans réglage. Sur téléphone, la
+   phrase longue s'efface ; « Version libre et allégée » et le lien vers Maps Pro restent. */
+/* `contain: inline-size` : le bandeau ne pèse pas dans la largeur de l'en-tête. Sans lui, sa base de 100 % étirait la
+   carte à toute la largeur de l'écran, et elle recouvrait le Menu, en haut à droite (parcours version-libre). */
+.entete-libre {
+  flex: 1 0 100%; contain: inline-size; margin: 0 0 2px; padding: 6px 10px; border-radius: 10px;
+  background: var(--allure-bleu-clair); color: var(--allure-bleu-texte); font: 500 12.5px/1.35 var(--police);
+}
+.entete-libre strong { font-weight: 700; }
+.entete-libre a { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.entete-libre a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+/* Dans le menu, à la place des outils : la porte vers Maps Pro. */
+.menu-pro {
+  display: grid; gap: 2px; padding: 12px 14px; border-radius: 14px; text-decoration: none;
+  background: var(--allure-bleu-clair); border: 1.5px solid var(--allure-bleu-bord); color: var(--texte-1);
+}
+.menu-pro strong { color: var(--allure-bleu-texte); font: 700 15px/1.3 var(--police); }
+.menu-pro span { font-size: 13px; color: var(--texte-2); }
+.menu-pro:hover { border-color: var(--accent); }
+@media (max-width: 640px) {
+  .entete { flex-wrap: wrap; }
+  .entete-libre { font-size: 12px; padding: 5px 9px; }
+  .entete-libre-long { display: none; }
+}
