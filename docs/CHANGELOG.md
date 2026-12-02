@@ -2,6 +2,23 @@
 
 Format : [semver] — date — résumé. Le détail vit dans les PR.
 
+## [1.151.1] — 2026-12-02 — OUTILS-AUDIT
+
+### Les outils de fabrication à jour (accord d'Armelin du 02/12/2026, « OK outils »)
+- `npm audit` signalait 21 failles (1 critique, 3 hautes) dans les **outils** qui vérifient et fabriquent le site :
+  cross-spawn, brace-expansion, source-map-js, vite, vitest, eslint et typescript-eslint, fast-uri, terser,
+  serialize-javascript. **Aucune dans ce que reçoivent les visiteurs** : `npm audit --omit=dev` ne trouve rien.
+- Correctif ciblé : seuls les paquets en faute sont montés, dans les bornes de `package.json`, qui ne change pas
+  (`npm audit fix`, passé par npm 11 : celui de Node 22 s'arrête sur une erreur interne). vite 8.2.2 → 8.4.0,
+  vitest 4.1.11 → 4.1.12, eslint 10.9.1 → 10.16.0, cross-spawn 7.0.6 → 7.1.2. Playwright ne bouge pas : la mise à
+  jour générale le montait en 1.65, sous laquelle trois parcours de géolocalisation échouaient avec le Chrome local.
+- Restent 4 alertes **modérées**, sous le seuil bloquant de la CI (« high ») : glob et minimatch, tirés par
+  workbox-build 7.4.1 (le dernier), qui fabrique le mode hors ligne. npm ne les corrige qu'en descendant
+  vite-plugin-pwa : écarté.
+- Vérifié : lint et typage, 2 116 essais unitaires, construction, budget (192 649 octets gzippés, plafond 307 200),
+  suite bout-en-bout complète (mêmes échecs que `main` dans le conteneur, plus trois parcours lents qui passent seuls,
+  dont le hors-ligne).
+
 ## [1.151.0] — 2026-11-28 — ALLURE-PRO-2
 
 ### La version libre se dit, et mène à Maps Pro
